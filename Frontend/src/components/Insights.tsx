@@ -115,7 +115,9 @@ export default function Insights() {
     };
   }, [user?.id]);
 
-  const nowKey = monthKey(new Date());
+  // "this month" follows the user's local calendar; transaction dates stay in UTC
+  const today = new Date();
+  const nowKey = today.getFullYear() * 12 + today.getMonth();
 
   const thisMonth = rows.filter((t) => monthKey(new Date(t.date)) === nowKey);
   const expenses = thisMonth.filter((t) => t.kind === "expense");
